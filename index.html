@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Accounting &amp; Tax Advisors | CPAs You Can Trust</title>
+<style>
+  :root{
+    --navy:#0f2b46;
+    --navy-2:#13395d;
+    --teal:#1aa3a3;
+    --teal-dark:#138a8a;
+    --gold:#f5a623;
+    --gold-dark:#e0921a;
+    --bg:#f4f7fa;
+    --ink:#1d2b39;
+    --muted:#5d6b7a;
+    --line:#e2e8ef;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .btn{display:inline-block;font-weight:700;border-radius:6px;padding:14px 26px;font-size:15px;cursor:pointer;border:none;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;}
+  .btn-gold{background:var(--gold);color:#22150a;}
+  .btn-gold:hover{background:var(--gold-dark);transform:translateY(-2px);}
+  .btn-teal{background:var(--teal);color:#fff;}
+  .btn-teal:hover{background:var(--teal-dark);transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);}
+  .btn-outline{background:#fff;color:var(--navy);border:2px solid var(--line);}
+  .btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+
+  /* ---------- Top utility bar ---------- */
+  .topbar{background:var(--navy);color:#cfe0ee;font-size:13.5px;}
+  .topbar .container{display:flex;align-items:center;justify-content:space-between;height:42px;}
+  .topbar a:hover{color:#fff;}
+  .topbar .left{font-weight:600;color:#e9f2fa;}
+  .topbar .right{display:flex;align-items:center;gap:22px;}
+  .topbar .right .phone{font-weight:700;color:#fff;}
+
+  /* ---------- Main nav ---------- */
+  header.nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;box-shadow:0 1px 6px rgba(15,43,70,.05);}
+  header.nav .container{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:22px;color:var(--navy);letter-spacing:-.5px;}
+  .logo .mark{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--teal),var(--navy));display:grid;place-items:center;color:#fff;font-size:20px;}
+  .logo span.alt{color:var(--teal);}
+  .brandlogo{gap:12px;}
+  .logo-mark{width:46px;height:46px;flex:none;}
+  .wordmark{display:flex;flex-direction:column;line-height:.86;}
+  .wordmark .w1{color:#f4a62a;font-weight:800;font-size:24px;letter-spacing:.5px;}
+  .wordmark .w2{color:#16365d;font-weight:800;font-size:15px;letter-spacing:3.5px;align-self:flex-end;margin-top:1px;}
+  nav.menu{display:flex;align-items:center;gap:30px;}
+  nav.menu a{font-weight:600;font-size:15px;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent;}
+  nav.menu a:hover{color:var(--teal);border-color:var(--teal);}
+  .nav-cta{display:flex;align-items:center;gap:16px;}
+  .nav-cta .phone{font-weight:800;color:var(--navy);font-size:16px;}
+  @media(max-width:980px){nav.menu{display:none;}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 55%,#185a6b 100%);color:#fff;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;background:radial-gradient(circle,rgba(26,163,163,.35),transparent 65%);border-radius:50%;}
+  .hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;padding-top:64px;padding-bottom:72px;}
+  .hero h1{font-size:50px;line-height:1.1;font-weight:800;letter-spacing:-1px;margin-bottom:18px;}
+  .hero h1 .accent{color:var(--gold);}
+  .hero p.trust{font-size:18px;color:#cfe0ee;margin-bottom:30px;}
+  .hero .hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero .badge-row{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap;align-items:center;color:#9fb8cd;font-size:13.5px;}
+  .hero .badge-row b{color:#fff;}
+  @media(max-width:900px){.hero .container{grid-template-columns:1fr;}.hero h1{font-size:38px;}}
+
+  /* ---------- Video player ---------- */
+  .video-frame{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2);background:#0a1622;aspect-ratio:16/9;cursor:pointer;}
+  .video-frame svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .video-overlay{position:absolute;inset:0;display:grid;place-items:center;z-index:5;transition:opacity .3s ease;}
+  .video-frame.playing .video-overlay{opacity:0;pointer-events:none;}
+  .play-btn{width:78px;height:78px;border-radius:50%;background:rgba(245,166,35,.95);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .2s ease;}
+  .video-frame:hover .play-btn{transform:scale(1.08);}
+  .play-btn::after{content:"";margin-left:5px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #22150a;}
+  .video-label{position:absolute;top:14px;left:14px;z-index:6;background:rgba(10,22,34,.6);backdrop-filter:blur(4px);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;letter-spacing:.4px;display:flex;align-items:center;gap:7px;}
+  .video-label .dot{width:8px;height:8px;border-radius:50%;background:#ff5f57;}
+  .video-controls{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(8,18,28,.85));display:flex;align-items:center;gap:12px;color:#fff;font-size:12px;}
+  .ctrl-ico{width:18px;height:18px;flex:none;opacity:.92;cursor:pointer;}
+  .progress{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.25);position:relative;overflow:hidden;}
+  .progress .fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:var(--gold);border-radius:5px;}
+  .video-frame.playing .progress .fill{animation:vidprog 16s linear infinite;}
+  @keyframes vidprog{from{width:0%}to{width:100%}}
+  .vtime{font-variant-numeric:tabular-nums;opacity:.9;}
+
+  /* talking + motion animations (run when playing) */
+  .video-frame.playing .talk-mouth{animation:talk .42s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center;}
+  @keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+  .video-frame.playing .gesture-arm{animation:gesture 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:top right;}
+  @keyframes gesture{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-9deg)}}
+  .video-frame.playing .client-head{animation:nod 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center;}
+  @keyframes nod{0%,100%{transform:rotate(0deg)}40%{transform:rotate(4deg)}70%{transform:rotate(1deg)}}
+  .video-frame.playing .float-chart{animation:floaty 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+  /* ---------- Trust strip ---------- */
+  .trust-strip{background:#fff;border-bottom:1px solid var(--line);}
+  .trust-strip .container{display:flex;align-items:center;justify-content:center;gap:46px;flex-wrap:wrap;padding:20px 24px;color:var(--muted);font-weight:700;font-size:14.5px;letter-spacing:.3px;}
+  .trust-strip .container .badge{opacity:.7;color:var(--navy);}
+
+  /* ---------- Results ---------- */
+  .results{background:var(--navy);color:#fff;padding:56px 0;}
+  .results .container{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;text-align:center;}
+  .stat .num{font-size:46px;font-weight:800;color:var(--gold);line-height:1;}
+  .stat .lbl{font-size:15px;color:#bcd0e2;margin-top:8px;}
+  @media(max-width:820px){.results .container{grid-template-columns:1fr 1fr;gap:34px;}}
+
+  /* ---------- Intro band ---------- */
+  .intro{padding:74px 0 18px;text-align:center;}
+  .section-eyebrow{color:var(--teal);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;}
+  .section-title{font-size:36px;font-weight:800;color:var(--navy);margin:10px 0 8px;letter-spacing:-.5px;}
+  .section-sub{color:var(--muted);font-size:17px;max-width:720px;margin:0 auto 0;}
+
+  /* ---------- Services ---------- */
+  .services{padding:40px 0 80px;}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .svc{background:#fff;border-radius:12px;padding:30px 26px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(15,43,70,.06);transition:transform .18s ease,box-shadow .18s ease;}
+  .svc:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(15,43,70,.13);}
+  .svc .ico{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--navy));display:grid;place-items:center;font-size:25px;margin-bottom:16px;}
+  .svc h3{font-size:20px;color:var(--navy);font-weight:800;margin:2px 0 10px;}
+  .svc p{color:var(--muted);font-size:15px;margin-bottom:14px;}
+  .svc a.link{color:var(--teal);font-weight:700;font-size:14px;}
+  .svc a.link:hover{color:var(--teal-dark);}
+  .svc a.link::after{content:" →";}
+  @media(max-width:980px){.svc-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:680px){.svc-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Why-us band ---------- */
+  .featband{background:linear-gradient(120deg,#0f2b46,#185a6b);color:#fff;padding:70px 0;}
+  .featband .container{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .featband h2{font-size:34px;font-weight:800;letter-spacing:-.5px;margin-bottom:14px;}
+  .featband p.lead{color:#cfe0ee;font-size:16px;margin-bottom:22px;}
+  .feat-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;}
+  .feat-list .item{display:flex;align-items:center;gap:10px;font-size:15px;color:#eaf2f9;font-weight:600;}
+  .feat-list .item .ck{width:22px;height:22px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font-size:12px;flex:none;}
+  @media(max-width:820px){.featband .container{grid-template-columns:1fr;}.feat-list{grid-template-columns:1fr;}}
+
+  /* ---------- Testimonials ---------- */
+  .testi{padding:78px 0;text-align:center;}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px;}
+  .t-card{background:#fff;border-radius:12px;padding:28px 24px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(15,43,70,.06);text-align:left;}
+  .t-card .stars{color:var(--gold);font-size:17px;letter-spacing:2px;margin-bottom:12px;}
+  .t-card p{color:var(--ink);font-size:15px;font-style:italic;margin-bottom:16px;}
+  .t-card .who{display:flex;align-items:center;gap:12px;}
+  .t-card .who .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy));color:#fff;display:grid;place-items:center;font-weight:800;}
+  .t-card .who b{display:block;color:var(--navy);font-size:14px;}
+  .t-card .who span{color:var(--muted);font-size:12.5px;}
+  @media(max-width:880px){.testi-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Consultation / contact ---------- */
+  .trial{background:#fff;border-top:1px solid var(--line);padding:74px 0;}
+  .trial .container{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .trial h2{font-size:34px;color:var(--navy);font-weight:800;letter-spacing:-.5px;margin-bottom:14px;}
+  .trial ul{list-style:none;margin:18px 0 0;}
+  .trial ul li{display:flex;gap:11px;align-items:flex-start;margin-bottom:14px;color:var(--ink);font-size:15.5px;}
+  .trial ul li .ck{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px;flex:none;margin-top:2px;}
+  .form-card{background:var(--navy);border-radius:16px;padding:34px;color:#fff;box-shadow:0 24px 50px rgba(15,43,70,.25);}
+  .form-card h3{font-size:23px;font-weight:800;}
+  .form-card p.sub{color:#bcd0e2;font-size:14px;margin:6px 0 20px;}
+  .form-card .field{margin-bottom:14px;}
+  .form-card label{display:block;font-size:12.5px;font-weight:700;color:#cfe0ee;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+  .form-card input,.form-card select,.form-card textarea{width:100%;padding:12px 13px;border-radius:7px;border:1px solid #2c4d6e;background:#fff;color:var(--ink);font-size:15px;font-family:inherit;}
+  .form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-card .btn{width:100%;margin-top:6px;}
+  .form-card small{display:block;text-align:center;color:#9fb8cd;margin-top:12px;font-size:12px;}
+  @media(max-width:820px){.trial .container{grid-template-columns:1fr;}}
+
+  /* ---------- Footer ---------- */
+  footer{background:#0a1f33;color:#9fb8cd;padding:56px 0 26px;}
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;margin-bottom:38px;}
+  footer h6{color:#fff;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:10px;font-size:14.5px;}
+  footer ul li a:hover{color:#fff;}
+  footer .brandcol .logo{color:#fff;margin-bottom:14px;}
+  footer .brandcol p{font-size:14px;line-height:1.7;}
+  footer .bottom{border-top:1px solid #1c3a55;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;}
+  @media(max-width:820px){footer .cols{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+  <!-- Top utility bar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="left">Trusted CPAs &amp; tax advisors serving businesses and families since 1998.</div>
+      <div class="right">
+        <a href="#">Client Portal</a>
+        <a href="#">Pay Invoice</a>
+        <a class="phone" href="tel:18005550142">(800) 555-0142</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <div class="container">
+      <a class="logo brandlogo" href="#" aria-label="Meridian CPAs">
+        <svg class="logo-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- north arrow -->
+          <path d="M50 1 L56 14 H44 Z" fill="#16365d"/>
+          <rect x="48" y="11" width="4" height="10" fill="#16365d"/>
+          <!-- broken compass ring -->
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#16365d" stroke-width="6" stroke-linecap="round" stroke-dasharray="56 15"/>
+          <!-- diagonal (short) points -->
+          <g><g transform="rotate(45 50 50)"><path d="M50 23 L44 50 L50 50 Z" fill="#16365d"/><path d="M50 23 L56 50 L50 50 Z" fill="#f4a62a"/></g>
+             <g transform="rotate(135 50 50)"><path d="M50 23 L44 50 L50 50 Z" fill="#16365d"/><path d="M50 23 L56 50 L50 50 Z" fill="#f4a62a"/></g>
+             <g transform="rotate(225 50 50)"><path d="M50 23 L44 50 L50 50 Z" fill="#16365d"/><path d="M50 23 L56 50 L50 50 Z" fill="#f4a62a"/></g>
+             <g transform="rotate(315 50 50)"><path d="M50 23 L44 50 L50 50 Z" fill="#16365d"/><path d="M50 23 L56 50 L50 50 Z" fill="#f4a62a"/></g></g>
+          <!-- cardinal (long) points -->
+          <g><g transform="rotate(0 50 50)"><path d="M50 7 L42 50 L50 50 Z" fill="#16365d"/><path d="M50 7 L58 50 L50 50 Z" fill="#f4a62a"/></g>
+             <g transform="rotate(90 50 50)"><path d="M50 7 L42 50 L50 50 Z" fill="#16365d"/><path d="M50 7 L58 50 L50 50 Z" fill="#f4a62a"/></g>
+             <g transform="rotate(180 50 50)"><path d="M50 7 L42 50 L50 50 Z" fill="#16365d"/><path d="M50 7 L58 50 L50 50 Z" fill="#f4a62a"/></g>
+             <g transform="rotate(270 50 50)"><path d="M50 7 L42 50 L50 50 Z" fill="#16365d"/><path d="M50 7 L58 50 L50 50 Z" fill="#f4a62a"/></g></g>
+          <!-- hub -->
+          <circle cx="50" cy="50" r="5" fill="#16365d"/>
+          <circle cx="50" cy="50" r="2.2" fill="#f4a62a"/>
+        </svg>
+        <span class="wordmark"><span class="w1">MERIDIAN</span><span class="w2">CPAs</span></span>
+      </a>
+      <nav class="menu">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#resources">Resources</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <span class="phone">(800) 555-0142</span>
+        <a class="btn btn-gold" href="#contact">Book a Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <h1>Accounting &amp; Tax Advisors <span class="accent">You Can Trust</span></h1>
+        <p class="trust">Personalized tax, bookkeeping, and advisory services that help your business keep more of what it earns — and plan confidently for what's next.</p>
+        <div class="hero-btns">
+          <a class="btn btn-gold" href="#contact">Schedule a Free Consultation</a>
+          <a class="btn btn-ghost" href="#services">Explore Our Services</a>
+        </div>
+        <div class="badge-row">
+          <span>★★★★★ <b>4.9/5</b> from 300+ clients</span>
+          <span><b>27 years</b> in practice</span>
+          <span><b>Free</b> first consultation</span>
+        </div>
+      </div>
+
+      <!-- Hero thumbnail: looks like a video, static image of a CPA meeting a client -->
+      <div class="hero-visual">
+        <div class="video-frame" role="img" aria-label="A CPA meeting with a client across a desk">
+          <span class="video-label"><span class="dot"></span> Meet Your Advisor</span>
+
+          <svg class="scene" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cdb79a"/>
+                <stop offset="1" stop-color="#b59b7c"/>
+              </linearGradient>
+              <linearGradient id="winLight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbe9c4"/>
+                <stop offset="1" stop-color="#dCC79a"/>
+              </linearGradient>
+              <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9c6b44"/>
+                <stop offset="1" stop-color="#754d2e"/>
+              </linearGradient>
+              <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#33465c"/>
+                <stop offset="1" stop-color="#243446"/>
+              </linearGradient>
+              <radialGradient id="skinA" cx="42%" cy="38%" r="70%">
+                <stop offset="0" stop-color="#f1c8a4"/>
+                <stop offset="1" stop-color="#dca579"/>
+              </radialGradient>
+              <radialGradient id="skinB" cx="50%" cy="40%" r="70%">
+                <stop offset="0" stop-color="#e7b489"/>
+                <stop offset="1" stop-color="#c98e63"/>
+              </radialGradient>
+              <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#000" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+              </linearGradient>
+            </defs>
+
+            <!-- room / wall -->
+            <rect width="640" height="360" fill="url(#wall)"/>
+            <!-- window with warm light -->
+            <rect x="386" y="26" width="196" height="150" rx="4" fill="#8a7158"/>
+            <rect x="392" y="32" width="184" height="138" rx="2" fill="url(#winLight)"/>
+            <line x1="484" y1="32" x2="484" y2="170" stroke="#8a7158" stroke-width="6"/>
+            <line x1="392" y1="101" x2="576" y2="101" stroke="#8a7158" stroke-width="6"/>
+            <!-- framed certificate -->
+            <rect x="60" y="48" width="92" height="70" rx="3" fill="#5b4630"/>
+            <rect x="68" y="56" width="76" height="54" fill="#f4efe6"/>
+            <line x1="80" y1="70" x2="132" y2="70" stroke="#c9bda6" stroke-width="3"/>
+            <line x1="80" y1="82" x2="132" y2="82" stroke="#d9cfba" stroke-width="3"/>
+            <circle cx="92" cy="98" r="7" fill="#c79a3c"/>
+            <!-- plant -->
+            <rect x="22" y="214" width="40" height="46" rx="6" fill="#3f3a33"/>
+            <path d="M42 214 Q18 178 30 150 Q40 184 42 214 Z" fill="#3f7a4e"/>
+            <path d="M42 214 Q66 176 56 150 Q46 186 42 214 Z" fill="#4c8c5b"/>
+            <path d="M42 214 Q42 168 42 150 Q34 184 42 214 Z" fill="#5aa06a"/>
+
+            <!-- desk -->
+            <rect x="0" y="270" width="640" height="90" fill="url(#deskTop)"/>
+            <ellipse cx="320" cy="270" rx="360" ry="20" fill="#a9774d"/>
+            <rect x="0" y="270" width="640" height="6" fill="#b98a5c"/>
+
+            <!-- laptop (turned toward client) -->
+            <g>
+              <rect x="280" y="246" width="92" height="34" rx="3" fill="#33414f"/>
+              <rect x="272" y="280" width="108" height="10" rx="3" fill="#222d39"/>
+              <rect x="287" y="251" width="78" height="24" rx="2" fill="#2f5d68"/>
+              <rect x="293" y="256" width="46" height="4" rx="2" fill="#7fd0d0"/>
+              <rect x="293" y="263" width="60" height="3" rx="1.5" fill="#5fb0b0" opacity=".8"/>
+              <rect x="293" y="269" width="38" height="3" rx="1.5" fill="#5fb0b0" opacity=".6"/>
+            </g>
+            <!-- documents -->
+            <g transform="rotate(-8 196 286)">
+              <rect x="150" y="268" width="92" height="40" rx="3" fill="#ffffff"/>
+              <rect x="150" y="268" width="92" height="40" rx="3" fill="none" stroke="#e3dccd" stroke-width="1.5"/>
+              <line x1="162" y1="280" x2="230" y2="280" stroke="#cfd6de" stroke-width="2.4"/>
+              <line x1="162" y1="289" x2="222" y2="289" stroke="#dde2e8" stroke-width="2.4"/>
+              <line x1="162" y1="298" x2="212" y2="298" stroke="#dde2e8" stroke-width="2.4"/>
+            </g>
+            <!-- coffee mug -->
+            <g>
+              <rect x="430" y="250" width="26" height="26" rx="4" fill="#e7ebef"/>
+              <path d="M456 256 q12 0 12 8 t-12 8" fill="none" stroke="#cfd6dd" stroke-width="4"/>
+              <ellipse cx="443" cy="251" rx="13" ry="4" fill="#caa57c"/>
+            </g>
+
+            <!-- ===== CPA (facing viewer, far side of desk) ===== -->
+            <g>
+              <!-- chair -->
+              <rect x="118" y="150" width="150" height="150" rx="22" fill="#1f2b39"/>
+              <rect x="132" y="164" width="122" height="120" rx="16" fill="#2a3a4c"/>
+              <!-- torso / suit jacket -->
+              <path d="M150 300 Q150 214 193 210 Q236 214 236 300 Z" fill="url(#suit)"/>
+              <!-- shirt + collar -->
+              <path d="M178 214 H208 V250 L193 264 L178 250 Z" fill="#f3f5f8"/>
+              <path d="M193 214 l13 12 -13 10 -13 -10 Z" fill="#1aa3a3"/>
+              <path d="M193 226 l5 30 -5 8 -5 -8 Z" fill="#13808a"/>
+              <!-- lapels -->
+              <path d="M178 214 L168 240 L182 248 L190 220 Z" fill="#2b3c50"/>
+              <path d="M208 214 L218 240 L204 248 L196 220 Z" fill="#2b3c50"/>
+              <!-- resting hands on desk -->
+              <ellipse cx="166" cy="268" rx="13" ry="9" fill="url(#skinA)"/>
+              <ellipse cx="220" cy="268" rx="13" ry="9" fill="url(#skinA)"/>
+              <!-- neck -->
+              <path d="M184 200 h18 v18 l-9 6 -9 -6 Z" fill="#dca579"/>
+              <!-- head -->
+              <ellipse cx="193" cy="182" rx="27" ry="30" fill="url(#skinA)"/>
+              <!-- ears -->
+              <circle cx="167" cy="184" r="5" fill="#dca579"/>
+              <circle cx="219" cy="184" r="5" fill="#dca579"/>
+              <!-- hair -->
+              <path d="M165 178 Q166 146 193 144 Q220 146 221 178 Q214 162 193 161 Q172 162 165 178 Z" fill="#4a3b2e"/>
+              <path d="M165 178 Q160 170 166 158 L172 168 Z" fill="#4a3b2e"/>
+              <!-- brows -->
+              <rect x="178" y="173" width="13" height="3" rx="1.5" fill="#3a2e23"/>
+              <rect x="196" y="173" width="13" height="3" rx="1.5" fill="#3a2e23"/>
+              <!-- eyes -->
+              <ellipse cx="184" cy="181" rx="3.4" ry="3.8" fill="#fff"/>
+              <ellipse cx="202" cy="181" rx="3.4" ry="3.8" fill="#fff"/>
+              <circle cx="184.6" cy="181.6" r="2" fill="#3b2b1f"/>
+              <circle cx="202.6" cy="181.6" r="2" fill="#3b2b1f"/>
+              <!-- nose -->
+              <path d="M193 184 q3 6 -2 9" fill="none" stroke="#c98e63" stroke-width="2" stroke-linecap="round"/>
+              <!-- friendly smile -->
+              <path d="M183 197 q10 8 20 0" fill="none" stroke="#a05543" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+
+            <!-- ===== CLIENT (foreground, back to camera) ===== -->
+            <g>
+              <!-- chair back hint -->
+              <rect x="408" y="244" width="150" height="120" rx="20" fill="#3a3027" opacity=".55"/>
+              <!-- shoulders / blazer -->
+              <path d="M392 360 Q396 268 484 268 Q572 268 576 360 Z" fill="#6c5746"/>
+              <path d="M392 360 Q396 286 484 286 L484 360 Z" fill="#5e4a3b"/>
+              <!-- collar -->
+              <path d="M460 286 q24 -14 48 0 l-6 16 q-18 -8 -36 0 Z" fill="#efe7da"/>
+              <!-- neck + head (back) -->
+              <rect x="470" y="244" width="28" height="26" rx="8" fill="#c98e63"/>
+              <ellipse cx="484" cy="232" rx="30" ry="32" fill="url(#skinB)"/>
+              <!-- hair covering back of head -->
+              <path d="M454 236 Q452 198 484 196 Q516 198 514 236 Q514 250 506 258 L502 230 Q484 222 466 230 L462 258 Q454 250 454 236 Z" fill="#3d2e22"/>
+              <ellipse cx="484" cy="210" rx="30" ry="18" fill="#46352736"/>
+            </g>
+
+            <!-- soft cinematic vignette -->
+            <rect width="640" height="360" fill="url(#vignette)"/>
+            <rect width="640" height="360" fill="#1a2f4a" opacity=".06"/>
+          </svg>
+
+          <!-- play button so it reads as a video -->
+          <div class="video-overlay"><div class="play-btn"></div></div>
+
+          <!-- static (paused) control bar -->
+          <div class="video-controls">
+            <svg class="ctrl-ico" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+            <span class="vtime">0:00</span>
+            <div class="progress"><div class="fill" style="width:0%"></div></div>
+            <span class="vtime">1:24</span>
+            <svg class="ctrl-ico" viewBox="0 0 24 24" fill="#fff"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4z"/></svg>
+            <svg class="ctrl-ico" viewBox="0 0 24 24" fill="#fff"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <div class="trust-strip">
+    <div class="container">
+      <span class="badge">AICPA Member Firm</span>
+      <span class="badge">QuickBooks Certified ProAdvisor</span>
+      <span class="badge">Xero Certified</span>
+      <span class="badge">IRS Enrolled Agents on Staff</span>
+      <span class="badge">BBB A+ Rated</span>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <section class="results">
+    <div class="container">
+      <div class="stat"><div class="num">27</div><div class="lbl">Years in practice</div></div>
+      <div class="stat"><div class="num">1,800+</div><div class="lbl">Clients served</div></div>
+      <div class="stat"><div class="num">12,000+</div><div class="lbl">Returns filed</div></div>
+      <div class="stat"><div class="num">$9.4M</div><div class="lbl">Client tax savings identified</div></div>
+    </div>
+  </section>
+
+  <!-- Intro band -->
+  <section class="intro" id="about">
+    <div class="container">
+      <div class="section-eyebrow">Who We Are</div>
+      <h2 class="section-title">A Trusted Partner for Your Financial Peace of Mind</h2>
+      <p class="section-sub">Meridian Accounting &amp; Tax Advisors is a full-service CPA firm helping small businesses, professionals, and families stay organized, compliant, and ahead of every deadline. We pair proactive, year-round guidance with the personal attention you'd expect from a firm that knows you by name.</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="svc-grid">
+        <div class="svc">
+          <div class="ico">🧾</div>
+          <h3>Tax Preparation &amp; Planning</h3>
+          <p>Accurate filing for individuals and businesses, plus year-round strategies that legally minimize what you owe.</p>
+          <a class="link" href="#contact">Plan your taxes</a>
+        </div>
+        <div class="svc">
+          <div class="ico">📒</div>
+          <h3>Bookkeeping</h3>
+          <p>Clean, up-to-date books every month so you always know where your business stands.</p>
+          <a class="link" href="#contact">Tidy up your books</a>
+        </div>
+        <div class="svc">
+          <div class="ico">💵</div>
+          <h3>Payroll Services</h3>
+          <p>On-time, compliant payroll for your team — filings, direct deposit, and reporting handled for you.</p>
+          <a class="link" href="#contact">Simplify payroll</a>
+        </div>
+        <div class="svc">
+          <div class="ico">📊</div>
+          <h3>Business Advisory</h3>
+          <p>CFO-level insight on cash flow, budgeting, and growth decisions, tailored to your goals.</p>
+          <a class="link" href="#contact">Grow with confidence</a>
+        </div>
+        <div class="svc">
+          <div class="ico">🛡️</div>
+          <h3>Audit &amp; Assurance</h3>
+          <p>Reviews, compilations, and audit support that give lenders and stakeholders confidence in your numbers.</p>
+          <a class="link" href="#contact">Strengthen your reporting</a>
+        </div>
+        <div class="svc">
+          <div class="ico">🏛️</div>
+          <h3>Estate &amp; Retirement Planning</h3>
+          <p>Thoughtful planning to protect your assets and pass on what matters most, tax-efficiently.</p>
+          <a class="link" href="#contact">Plan ahead</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why-us band -->
+  <section class="featband">
+    <div class="container">
+      <div>
+        <h2>Why Clients Choose Meridian</h2>
+        <p class="lead">We're more than a once-a-year tax shop. Our clients get a proactive advisor in their corner all year long — someone who picks up the phone, explains things in plain English, and looks for opportunities before deadlines, not after.</p>
+        <a class="btn btn-gold" href="#contact">Schedule a Free Consultation</a>
+      </div>
+      <div class="feat-list">
+        <div class="item"><span class="ck">✓</span>Dedicated CPA, not a call center</div>
+        <div class="item"><span class="ck">✓</span>Transparent, flat-fee pricing</div>
+        <div class="item"><span class="ck">✓</span>Year-round tax planning</div>
+        <div class="item"><span class="ck">✓</span>Secure online client portal</div>
+        <div class="item"><span class="ck">✓</span>Fast, plain-English answers</div>
+        <div class="item"><span class="ck">✓</span>IRS &amp; state notice support</div>
+        <div class="item"><span class="ck">✓</span>Remote &amp; in-office meetings</div>
+        <div class="item"><span class="ck">✓</span>Industry-specialized expertise</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testi" id="reviews">
+    <div class="container">
+      <div class="section-eyebrow">Client Reviews</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <div class="testi-grid">
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p>"Meridian found deductions our old accountant completely missed. They saved us thousands and actually explained why. We finally feel on top of our finances."</p>
+          <div class="who"><span class="av">DR</span><div><b>Dana Reyes</b><span>Owner, Reyes Construction</span></div></div>
+        </div>
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p>"Switching to Meridian for our bookkeeping and payroll was the best call we made all year. Everything just runs, and they're always quick to respond."</p>
+          <div class="who"><span class="av">AP</span><div><b>Alex Park</b><span>Founder, Parkside Cafe</span></div></div>
+        </div>
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p>"They walked us through our retirement and estate plan with so much patience. I never feel rushed, and I always leave the meeting understanding the plan."</p>
+          <div class="who"><span class="av">SN</span><div><b>Sam Nguyen</b><span>Retired, Individual Client</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Consultation / contact -->
+  <section class="trial" id="contact">
+    <div class="container">
+      <div>
+        <div class="section-eyebrow">Get Started</div>
+        <h2>Schedule Your Free Consultation</h2>
+        <p style="color:var(--muted);font-size:16px;">Tell us a little about your situation and we'll match you with the right advisor. Your first consultation is always free — no obligation, no pressure.</p>
+        <ul>
+          <li><span class="ck">✓</span>A 30-minute call with a licensed CPA.</li>
+          <li><span class="ck">✓</span>A clear look at where you can save and simplify.</li>
+          <li><span class="ck">✓</span>Straightforward, flat-fee pricing up front.</li>
+          <li><span class="ck">✓</span>No long-term contract required.</li>
+        </ul>
+        <p style="margin-top:22px;color:var(--ink);font-size:15px;"><b>Office:</b> 482 Commerce Street, Suite 300, Anytown, USA<br><b>Phone:</b> (800) 555-0142 &nbsp;•&nbsp; <b>Hours:</b> Mon–Fri, 8:00am–6:00pm</p>
+      </div>
+      <div class="form-card">
+        <h3>Request Your Consultation</h3>
+        <p class="sub">We'll get back to you within one business day.</p>
+        <form onsubmit="event.preventDefault(); alert('Demo form — this is a sample website with placeholder content.');">
+          <div class="row">
+            <div class="field"><label>First Name</label><input type="text" placeholder="Jane" required></div>
+            <div class="field"><label>Last Name</label><input type="text" placeholder="Doe" required></div>
+          </div>
+          <div class="field"><label>Email Address</label><input type="email" placeholder="you@email.com" required></div>
+          <div class="row">
+            <div class="field"><label>Phone</label><input type="tel" placeholder="(555) 123-4567"></div>
+            <div class="field">
+              <label>I Need Help With</label>
+              <select><option>Tax Preparation</option><option>Tax Planning</option><option>Bookkeeping</option><option>Payroll</option><option>Business Advisory</option><option>Audit &amp; Assurance</option><option>Estate Planning</option><option>Something Else</option></select>
+            </div>
+          </div>
+          <div class="field"><label>How Can We Help?</label><textarea rows="3" placeholder="Briefly describe what you're looking for…"></textarea></div>
+          <button class="btn btn-gold" type="submit">Request My Free Consultation</button>
+          <small>Your information is kept private and never shared.</small>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="resources">
+    <div class="container">
+      <div class="cols">
+        <div class="brandcol">
+          <a class="logo" href="#"><span class="mark">M</span>Meridian<span style="color:var(--teal)">&nbsp;CPAs</span></a>
+          <p>Full-service accounting, tax, and advisory for businesses, professionals, and families. Proactive guidance you can count on all year long.</p>
+        </div>
+        <div>
+          <h6>Services</h6>
+          <ul>
+            <li><a href="#services">Tax Preparation</a></li>
+            <li><a href="#services">Bookkeeping</a></li>
+            <li><a href="#services">Payroll</a></li>
+            <li><a href="#services">Business Advisory</a></li>
+            <li><a href="#services">Estate Planning</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6>Firm</h6>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#">Client Portal</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6>Contact</h6>
+          <ul>
+            <li>482 Commerce Street, Suite 300<br>Anytown, USA</li>
+            <li><b style="color:#fff">(800) 555-0142</b></li>
+            <li>Mon–Fri, 8:00am–6:00pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom">
+        <div>© 2026 Meridian Accounting &amp; Tax Advisors. Sample website with placeholder content.</div>
+        <div>Privacy Policy &nbsp;•&nbsp; Terms of Use &nbsp;•&nbsp; Client Portal</div>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>
